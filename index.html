@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clínica Preven T</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffffff;
+      color: #111;
+      line-height: 1.7;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+    }
+
+    nav h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 28px; }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #111;
+      font-size: 14px;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 1px;
+      background: #111;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after { width: 100%; }
+
+    section {
+      padding: 120px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1584036561566-baf8f5f1b144') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      padding: 35px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f8f8f8, #ffffff);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: 0.35s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      transition: 0.4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    input, textarea, select {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-family: inherit;
+    }
+
+    button {
+      padding: 15px;
+      border-radius: 8px;
+      border: none;
+      background: #111;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    .contact-info {
+      background: #111;
+      color: white;
+      padding: 45px;
+      border-radius: 16px;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 10px;
+      color: #2e7d32;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 45px 20px;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #111;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .whatsapp:hover {
+      transform: translateY(-3px);
+    }
+
+    @media(max-width: 768px) {
+      .about-container,
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h2 { font-size: 32px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h1>Preven T</h1>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#instalaciones">Instalaciones</a></li>
+      <li><a href="#citas">Citas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <h2>Clínica de Vacunación y Prevención</h2>
+    <p>
+      Esquemas de vacunación completos, asesoría especializada y un entorno clínico seguro.
+    </p>
+  </div>
+</section>
+
+<section id="nosotros">
+  <h3>Sobre nosotros</h3>
+
+  <div class="about-container">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae">
+    </div>
+
+    <div>
+      <p><strong>Misión</strong><br>
+      Somos una institución liderada por licenciadas en enfermería, dedicada a la prevención y vacunación con excelencia clínica.</p>
+
+      <p><strong>Visión</strong><br>
+      Consolidarnos como referente nacional en atención preventiva privada.</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <h3>Servicios</h3>
+
+  <div class="services">
+    <div class="service-card">
+      <h4>Esquemas de vacunación</h4>
+      <p>Protocolos clínicos actualizados.</p>
+    </div>
+
+    <div class="service-card">
+      <h4>Asesoría preventiva</h4>
+      <p>Orientación especializada.</p>
+    </div>
+  </div>
+</section>
+
+<section id="instalaciones">
+  <h3>Nuestro entorno clínico</h3>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67">
+    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074">
+    <img src="https://images.unsplash.com/photo-1580281658629-88e4c2c5f0e1">
+  </div>
+</section>
+
+<section id="citas">
+  <h3>Agendar cita</h3>
+
+  <form onsubmit="mostrarConfirmacion(event)">
+    <input type="text" placeholder="Nombre completo" required>
+    <input type="tel" placeholder="Número telefónico" required>
+
+    <select required>
+      <option value="">Tipo de servicio</option>
+      <option>Esquema de vacunación</option>
+      <option>Aplicación de vacuna</option>
+      <option>Valoración de enfermería</option>
+    </select>
+
+    <input type="date" required>
+    <button type="submit">Solicitar cita</button>
+
+    <div class="success-message" id="mensaje">
+      Solicitud enviada correctamente. Nos comunicaremos contigo.
+    </div>
+  </form>
+</section>
+
+<section id="contacto">
+  <h3>Contacto</h3>
+
+  <div class="contact-container">
+    <div class="contact-info">
+      <p><strong>Teléfono</strong><br>7293222027</p>
+      <p><strong>Correo</strong><br>contacto@clinicprevent.mx</p>
+    </div>
+
+    <form onsubmit="mostrarConfirmacion(event)">
+      <input type="text" placeholder="Nombre completo" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <textarea rows="4" placeholder="Mensaje"></textarea>
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © 2026 Clínica Preven T
+</footer>
+
+<a class="whatsapp" href="https://wa.me/527293222027" target="_blank">
+  WhatsApp
+</a>
+
+<script>
+  function mostrarConfirmacion(event) {
+    event.preventDefault();
+    document.getElementById("mensaje").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
